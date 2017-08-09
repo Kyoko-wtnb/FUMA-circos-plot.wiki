@@ -3,7 +3,7 @@ FUMA creates several text files and configs to create circos plots of manhattan 
 ### How to get circos input and config files
 Input text files and config files which are used to create circos plot on FUMA can be downloaded from FUMA SNP2GENE result page as shown below. Note that circos plot is only available when chromatin interaction mapping is performed.
 
-![](http://github.com/Kyoko-wtnb/FUMA-circos-plot/blob/master/images/config_down.png)
+![](https://github.com/Kyoko-wtnb/FUMA-circos-plot/blob/master/images/config_down.png)
 
 ### Description of files
 Text files
