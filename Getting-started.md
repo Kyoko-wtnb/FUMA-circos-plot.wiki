@@ -24,7 +24,7 @@ This file contains information of chromatin interactions used for chromatin inte
 
 Config files
 * _housekeeping.conf_  
-This file is same as the circos default housekeeping config file except the maximum number of data elements,. "max_links" and "max_points_per_track" are set at 100,000 and 150,000, respectively in the file downloaded from FUMA.
+This file is same as the circos default housekeeping config file except the maximum number of data elements,. "max_links" and "max_points_per_track" are set at 10,000 and 50,000, respectively in the file downloaded from FUMA.
 * _ticks.conf_  
 This file contains configuration of ticks on ideogram.
 * _ideogram.conf_  
