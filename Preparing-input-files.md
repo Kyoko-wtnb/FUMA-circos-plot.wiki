@@ -173,3 +173,25 @@ The following example is for summary statistics which is single space delimited,
 ```
 python prepare_circos_inputs.py --configdir <directory> --sumstats /path/to/sumstats.txt.gz --chrcol CHR --poscol BP --pcol P --delim ' ' --max-N-snps 200000
 ```
+
+### 5. Outputs
+When --outdir flag is specified, all output files are stored under the specified directory, otherwise in the same directory as --configdir. 
+
+```
+outdir
+    |-- highlights.txt
+    |-- circos_regions.txt
+    |-- circos_rsID.txt
+    |-- circos_genes.txt
+    |-- circos_snps.txt
+    |-- eqtl_links.txt
+    |-- ci_links.txt
+    |-- circos_chr[1-23].conf (for each chromosome)
+```
+
+### 6. Create circos plot
+To create circos plot, please make sure that all required config files and circos input files are located in the same directory. In addition to the files listed in outdir above, housekeeping.conf, ticks.conf and indeogram.conf are required to be located in the outdir. Otherwise, circos uses the default config files from the default location (under the directory of circos software).
+
+```
+circos --conf circos_chrN.conf -outputfile circos_chrN
+```
