@@ -55,7 +55,7 @@ hs2    148602086  148688393  ACVR2A    id=0
 ```
 
 ### 5. circos_snps.txt
-This file contains P-value of SNPs which are used for manhattan plot on the most outer layer in the circos plot. The file downloaded from FUMA only contains SNPs with P-value < 0.05 and further filtered to top 150,000 SNPs if there are more than 150,000 SNPs per chromosome. The id field represent the highest r2 to one of the independent significant SNPs; id=1 (r2>0.8), 2 (r2>0.6), 3 (r2>0.4), 4 (r2>0.2) 5 (r2<=0.2 or SNPs not in LD with any of independent significant SNPs). Again, by modifying id field, user can customize features of manhattan plot such as color and size.  
+This file contains P-value of SNPs which are used for manhattan plot on the most outer layer in the circos plot. The file downloaded from FUMA only contains SNPs with P-value < 0.05 and further filtered to top 50,000 SNPs if there are more than 50,000 SNPs per chromosome. The id field represent the highest r2 to one of the independent significant SNPs; id=1 (r2>0.8), 2 (r2>0.6), 3 (r2>0.4), 4 (r2>0.2) 5 (r2<=0.2 or SNPs not in LD with any of independent significant SNPs). Again, by modifying id field, user can customize features of manhattan plot such as color and size.  
 The file should contain five columns like this (id filed is optional for circos plot but to use config file from FUMA, it is required).
 
 ```
@@ -68,7 +68,7 @@ hs1    37087090   37087091   5.17373   id=2
 ```
 
 ### 6. eqtl_links.txt
-This file contains eQTLs which are used for gene mapping filtered based on user-defined parameters (tissue types and P/Q value). Since in the circos plot created by FUMA does not contain tissue type information, unique pairs of SNP-gene are recoded in the file. The file should contain six columns like this.
+This file contains eQTLs which are used for gene mapping filtered based on user-defined parameters (tissue types and P/Q value). Since in the circos plot created by FUMA does not contain tissue type information, unique pairs of SNP-gene are recoded in the file. If there are more than 10,000 unique eQTLs per chromosome, only top 10,000 eQTLs (sorted by P-value) are recoded. The file should contain six columns like this.
 
 ```
 chr(snp) pos(snp)  pos(snp)+1 chr(gene) start(gene) end(gene)
@@ -79,7 +79,7 @@ hs1      174062372 174062373  hs1       173872947   173972947
 ```
 
 ### 7. ci_links.txt
-This file contains chromatin interactions whic hare used for gene mapping filtered based on user-defined parameters (tissue types and P-value). Like eQTLs, the circos plot created by FUMA does not contain tissue type information, unique interactions are recoded in the file. The file should contain six columns like this.
+This file contains chromatin interactions whic hare used for gene mapping filtered based on user-defined parameters (tissue types and FDR). Like eQTLs, the circos plot created by FUMA does not contain tissue type information, unique interactions are recoded in the file. If there are more than 10,000 unique chromatin interactions per chromosome, only top 10,000 interactions (sorted by FDR) are recoded. The file should contain six columns like this.
 
 ```
 chr1   start1     end1     chr2   start2     end2
@@ -153,12 +153,12 @@ optional arguments:
                         specified separated by comma (e.g. --chrom 1,3,6).
   --max-N-snps MAX_N_SNPS
                         The maximum number of SNPs per plot. Default is
-                        150000.
+                        50000.
   --max-snp-p MAX_SNP_P
                         The maximum P-value of SNPs to plot. Default is 0.05.
   --max-N-links MAX_N_LINKS
                         The maximum number of links (eQTLs/chromatin
-                        interactions) to plot. Default is 100000.
+                        interactions) to plot. Default is 10000.
 ```
 
 ### 4. Execute script
@@ -169,9 +169,9 @@ python prepare_circos_inputs.py --configdir <directory>
 
 Note that, by default only SNPs in "snps.txt" file are used that means only SNPs which are in LD with one of the independent significant SNPs. To include other SNPs from the original summary statistics, specify --sumstats flag. The summary statistics file can be plain text file or gziped file. When --sumstats flag is provided, three other flags for column names are required (--chrcol, --poscol and --pcol, case sensitive). The delimiter of summary statistics file can be also specified byt --delim flag.
 
-The following example is for summary statistics which is single space delimited, and include maximum of 200,000 SNPs per chromosome.
+The following example is for summary statistics which is single space delimited, and include maximum of 150,000 SNPs per chromosome.
 ```
-python prepare_circos_inputs.py --configdir <directory> --sumstats /path/to/sumstats.txt.gz --chrcol CHR --poscol BP --pcol P --delim ' ' --max-N-snps 200000
+python prepare_circos_inputs.py --configdir <directory> --sumstats /path/to/sumstats.txt.gz --chrcol CHR --poscol BP --pcol P --delim ' ' --max-N-snps 150000
 ```
 
 ### 5. Outputs
