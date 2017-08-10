@@ -7,7 +7,7 @@ Another solution is to expand the space between outer and inner chromosome ideog
 
 However, in this case, the inner space for links of eQTLs and chromatin interactions will be small. To avoid this, simply making the font size small might be the option (D).
 
-![](https://github.com/Kyoko-wtnb/FUMA-circos-plot/bulb/master/images/gene_labels.png)
+![](https://github.com/Kyoko-wtnb/FUMA-circos-plot/blob/master/images/gene_labels.png)
 
 To change file name or font size of gene labels.
 ```
@@ -207,7 +207,7 @@ circos_chr1_2.conf
 16  chromosomes_breaks = -hs1:0-47;-hs1:52-69;-hs1:80-94;-hs1:100-108;-hs1:111-174;-hs1:181-200;-hs1:205-);-hs2:1-23;-hs2:27-57;-hs2:65-141;-hs2:144-180;-hs2:182-209;-hs2:217-)
 ```
 
-![](https://github.com/Kyoko-wtnb/FUMA-circos-plot/bulb/master/images/circos_chr1_2.png)
+![](https://github.com/Kyoko-wtnb/FUMA-circos-plot/blob/master/images/circos_chr1_2.png)
 
 ### 5. Plot more SNPs or links
 By default, maximum number of points and links are limited to 50,000 and 10,000 in housekeeping.conf file. When there are more data and it's desired to plot more, the maximum number of data can be modified. Note that increasing the maximum numbers might take long time to create circos plot.
