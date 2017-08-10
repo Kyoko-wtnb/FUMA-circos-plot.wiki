@@ -210,13 +210,13 @@ circos_chr1_2.conf
 ![](https://github.com/Kyoko-wtnb/FUMA-circos-plot/bulb/master/images/circos_chr1_2.png)
 
 ### 5. Plot more SNPs or links
-By default, maximum number of points and links are limited to 150,000 and 100,000 in housekeeping.conf file. When there are more data and it's desired to plot more, the maximum number of data can be modified. Note that increasing the maximum numbers might take long time to create circos plot.
+By default, maximum number of points and links are limited to 50,000 and 10,000 in housekeeping.conf file. When there are more data and it's desired to plot more, the maximum number of data can be modified. Note that increasing the maximum numbers might take long time to create circos plot.
 
 ```
 housekeeping.conf
 ------------------------------------
 218  max_ticks            = 5000
 219  max_ideograms        = 200
-220  max_links            = 100000 ### The number of maximum links (per track)
-221  max_points_per_track = 150000 ### The number of maximum SNPs
+220  max_links            = 10000 ### The number of maximum links (per track)
+221  max_points_per_track = 50000 ### The number of maximum SNPs
 ```
